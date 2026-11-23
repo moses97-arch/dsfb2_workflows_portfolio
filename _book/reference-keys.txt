@@ -27,3 +27,4 @@ credits
 data-management
 organising-rna-seq-data-from-the-daur2-module
 applying-guerrilla-analytics-to-this-portfolio
+replicating-the-data-analysis-of-population-growth-c-elegans-after-exposure-to-different-chemicals
