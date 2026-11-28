@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>6 Assessing an article for reproducibility | Portfolio Moses Lahai</title>
+  <meta name="description" content="6 Assessing an article for reproducibility | Portfolio Moses Lahai" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="6 Assessing an article for reproducibility | Portfolio Moses Lahai" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="6 Assessing an article for reproducibility | Portfolio Moses Lahai" />
+  
+  
+  
+
+<meta name="author" content="Moses Lahai" />
+
+
+<meta name="date" content="2026-11-28" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Welcome</a></li>
+<li class="chapter" data-level="2" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html"><i class="fa fa-check"></i><b>2</b> Curriculum Vitae</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#profile"><i class="fa fa-check"></i><b>2.1</b> PROFILE</a></li>
+<li class="chapter" data-level="2.2" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#project-experience"><i class="fa fa-check"></i><b>2.2</b> PROJECT EXPERIENCE</a></li>
+<li class="chapter" data-level="2.3" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#work-experience"><i class="fa fa-check"></i><b>2.3</b> WORK EXPERIENCE</a></li>
+<li class="chapter" data-level="2.4" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#education"><i class="fa fa-check"></i><b>2.4</b> EDUCATION</a></li>
+<li class="chapter" data-level="2.5" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#skills"><i class="fa fa-check"></i><b>2.5</b> SKILLS</a></li>
+<li class="chapter" data-level="2.6" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#language"><i class="fa fa-check"></i><b>2.6</b> LANGUAGE</a></li>
+<li class="chapter" data-level="2.7" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#interests-hobbies"><i class="fa fa-check"></i><b>2.7</b> INTERESTS &amp; HOBBIES</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="journey-to-becoming-a-clinical-bioinformatician.html"><a href="journey-to-becoming-a-clinical-bioinformatician.html"><i class="fa fa-check"></i><b>3</b> Journey to becoming a clinical bioinformatician</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="journey-to-becoming-a-clinical-bioinformatician.html"><a href="journey-to-becoming-a-clinical-bioinformatician.html#where-i-want-to-be-in-1-2-years"><i class="fa fa-check"></i><b>3.1</b> Where I want to be in 1-2 years</a></li>
+<li class="chapter" data-level="3.2" data-path="journey-to-becoming-a-clinical-bioinformatician.html"><a href="journey-to-becoming-a-clinical-bioinformatician.html#where-i-stand-now"><i class="fa fa-check"></i><b>3.2</b> Where I stand now</a></li>
+<li class="chapter" data-level="3.3" data-path="journey-to-becoming-a-clinical-bioinformatician.html"><a href="journey-to-becoming-a-clinical-bioinformatician.html#current-strenghts"><i class="fa fa-check"></i><b>3.3</b> Current Strenghts</a>
+<ul>
+<li class="chapter" data-level="3.3.1" data-path="journey-to-becoming-a-clinical-bioinformatician.html"><a href="journey-to-becoming-a-clinical-bioinformatician.html#vacancies-information"><i class="fa fa-check"></i><b>3.3.1</b> Vacancies information</a></li>
+</ul></li>
+<li class="chapter" data-level="3.4" data-path="journey-to-becoming-a-clinical-bioinformatician.html"><a href="journey-to-becoming-a-clinical-bioinformatician.html#what-i-still-want-to-learn"><i class="fa fa-check"></i><b>3.4</b> What I still want to learn</a></li>
+<li class="chapter" data-level="3.5" data-path="journey-to-becoming-a-clinical-bioinformatician.html"><a href="journey-to-becoming-a-clinical-bioinformatician.html#why-this-skill"><i class="fa fa-check"></i><b>3.5</b> Why this skill</a></li>
+<li class="chapter" data-level="3.6" data-path="journey-to-becoming-a-clinical-bioinformatician.html"><a href="journey-to-becoming-a-clinical-bioinformatician.html#plan-32-hours"><i class="fa fa-check"></i><b>3.6</b> Plan (32 hours)</a></li>
+<li class="chapter" data-level="3.7" data-path="journey-to-becoming-a-clinical-bioinformatician.html"><a href="journey-to-becoming-a-clinical-bioinformatician.html#how-i-will-show-i-learned-the-skill"><i class="fa fa-check"></i><b>3.7</b> How I will show I learned the skill</a></li>
+<li class="chapter" data-level="3.8" data-path="journey-to-becoming-a-clinical-bioinformatician.html"><a href="journey-to-becoming-a-clinical-bioinformatician.html#learning-log"><i class="fa fa-check"></i><b>3.8</b> Learning log</a></li>
+<li class="chapter" data-level="3.9" data-path="journey-to-becoming-a-clinical-bioinformatician.html"><a href="journey-to-becoming-a-clinical-bioinformatician.html#data-and-preparation"><i class="fa fa-check"></i><b>3.9</b> Data and preparation</a></li>
+<li class="chapter" data-level="3.10" data-path="journey-to-becoming-a-clinical-bioinformatician.html"><a href="journey-to-becoming-a-clinical-bioinformatician.html#models-and-results"><i class="fa fa-check"></i><b>3.10</b> Models and results</a></li>
+<li class="chapter" data-level="3.11" data-path="journey-to-becoming-a-clinical-bioinformatician.html"><a href="journey-to-becoming-a-clinical-bioinformatician.html#reflection"><i class="fa fa-check"></i><b>3.11</b> Reflection</a></li>
+<li class="chapter" data-level="3.12" data-path="journey-to-becoming-a-clinical-bioinformatician.html"><a href="journey-to-becoming-a-clinical-bioinformatician.html#credits"><i class="fa fa-check"></i><b>3.12</b> Credits</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="data-management.html"><a href="data-management.html"><i class="fa fa-check"></i><b>4</b> Data management</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="data-management.html"><a href="data-management.html#organising-rna-seq-data-from-the-daur2-module"><i class="fa fa-check"></i><b>4.1</b> Organising RNA-seq data from the DAUR2 module</a></li>
+<li class="chapter" data-level="4.2" data-path="data-management.html"><a href="data-management.html#applying-guerrilla-analytics-to-this-portfolio"><i class="fa fa-check"></i><b>4.2</b> Applying Guerrilla Analytics to this portfolio</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html"><a href="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html"><i class="fa fa-check"></i><b>5</b> Replicating an analysis of <em>C. elegans</em> offspring counts after exposure to different chemicals</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html"><a href="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html#introduction"><i class="fa fa-check"></i><b>5.1</b> Introduction</a></li>
+<li class="chapter" data-level="5.2" data-path="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html"><a href="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html#method"><i class="fa fa-check"></i><b>5.2</b> Method</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html"><a href="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html#experimental-design"><i class="fa fa-check"></i><b>5.2.1</b> Experimental design</a></li>
+<li class="chapter" data-level="5.2.2" data-path="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html"><a href="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html#data-analysis"><i class="fa fa-check"></i><b>5.2.2</b> Data analysis</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html"><a href="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html#results"><i class="fa fa-check"></i><b>5.3</b> Results</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html"><a href="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html#data-inspection-and-cleaning"><i class="fa fa-check"></i><b>5.3.1</b> Data inspection and cleaning</a></li>
+<li class="chapter" data-level="5.3.2" data-path="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html"><a href="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html#offspring-counts-per-chemical-and-concentration"><i class="fa fa-check"></i><b>5.3.2</b> Offspring counts per chemical and concentration</a></li>
+<li class="chapter" data-level="5.3.3" data-path="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html"><a href="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html#offspring-counts-normalised-to-the-negative-control"><i class="fa fa-check"></i><b>5.3.3</b> Offspring counts normalised to the negative control</a></li>
+<li class="chapter" data-level="5.3.4" data-path="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html"><a href="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html#summarize-the-data-values"><i class="fa fa-check"></i><b>5.3.4</b> Summarize the data values</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html"><a href="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html#conclusion"><i class="fa fa-check"></i><b>5.4</b> Conclusion</a></li>
+<li class="chapter" data-level="5.5" data-path="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html"><a href="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html#follow-up-research"><i class="fa fa-check"></i><b>5.5</b> Follow up research</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="assessing-an-article-for-reproducibility.html"><a href="assessing-an-article-for-reproducibility.html"><i class="fa fa-check"></i><b>6</b> Assessing an article for reproducibility</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="assessing-an-article-for-reproducibility.html"><a href="assessing-an-article-for-reproducibility.html#about-the-article-quantifying-viral-pandemic-potential-from-experimental-transmission-studies.-plos-computational-biology"><i class="fa fa-check"></i><b>6.1</b> About the article: Quantifying viral pandemic potential from experimental transmission studies. PLOS Computational Biology</a>
+<ul>
+<li class="chapter" data-level="6.1.1" data-path="assessing-an-article-for-reproducibility.html"><a href="assessing-an-article-for-reproducibility.html#abstract"><i class="fa fa-check"></i><b>6.1.1</b> Abstract</a></li>
+</ul></li>
+<li class="chapter" data-level="6.2" data-path="assessing-an-article-for-reproducibility.html"><a href="assessing-an-article-for-reproducibility.html#transparency-assessment"><i class="fa fa-check"></i><b>6.2</b> Transparency assessment</a></li>
+<li class="chapter" data-level="6.3" data-path="assessing-an-article-for-reproducibility.html"><a href="assessing-an-article-for-reproducibility.html#code-assessment"><i class="fa fa-check"></i><b>6.3</b> Code assessment</a></li>
+</ul></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Portfolio Moses Lahai</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="assessing-an-article-for-reproducibility" class="section level1 hasAnchor" number="6">
+<h1><span class="header-section-number">6</span> Assessing an article for reproducibility<a href="assessing-an-article-for-reproducibility.html#assessing-an-article-for-reproducibility" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="about-the-article-quantifying-viral-pandemic-potential-from-experimental-transmission-studies.-plos-computational-biology" class="section level2 hasAnchor" number="6.1">
+<h2><span class="header-section-number">6.1</span> About the article: Quantifying viral pandemic potential from experimental transmission studies. PLOS Computational Biology<a href="assessing-an-article-for-reproducibility.html#about-the-article-quantifying-viral-pandemic-potential-from-experimental-transmission-studies.-plos-computational-biology" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><strong>Reference</strong>: <em>Somsen, E. D., Septer, K. M., Field, C. J., Patel, D. R., Lowen, A. C., Sutton, T. C., &amp; Koelle, K. (2025). Quantifying viral pandemic potential from experimental transmission studies. PLOS Computational Biology, 21(12), e1013808. <a href="https://doi.org/10.1371/journal.pcbi.1013808" class="uri">https://doi.org/10.1371/journal.pcbi.1013808</a>.</em></p>
+<p><strong>Research Question</strong>: Can an newly developed analytical framework be developed that generates more quantitative risk assesment from experimental transmission studies and can this analytical framework then be used to see which influenza A virus between 2 has a higher pandemic potential</p>
+<div id="abstract" class="section level3 hasAnchor" number="6.1.1">
+<h3><span class="header-section-number">6.1.1</span> Abstract<a href="assessing-an-article-for-reproducibility.html#abstract" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Pandemics have arisen from transmission from animal resevoirs to human host which has resulted in mass human mortality and extreme societal disruption. Given the impact of pandemics, there is a considerable interest in preventing pathogen emergence, particularly of rapidly spreading respiratory pathogens. One key component in preventing pathogen emergence involves surveillance of reservoir species to identify viruses with pandemic potential. Theses are called experimental transmission studies. Experimental transmission studies have also been widely used to estimate the transmission potential of viral strains. However, reservoir species can harbor a large diversity of viral pathogens, resulting in a substantial pool of possible pre-pandemic strains. Aside from that the read-outs of these experiments are typically low-resolution estimates.</p>
+<p>For this research the aim was to extract more information from transmission experiments by (1) mathematically relating within-host viral titers in index animals to the probability of and timing of transmission to paired contact animals, (2) quanitfying transmissibility/infectiousness that impacts the force of infection, (3) simulating onward transmission from “naturally infected” individuals and estimating basic epidemiological parameters, and (4) extending these analyses across a range of contact rates to estimate the dynamics of an invading strain. This approach was applied to two influenza virus transmission experiments, one using A/California/07/2009 (H1N1) and one using A/Hong Kong/1/1968 (H3N2). The raw data from these experiments are available as “H1N1_raw_titer_data.csv” and “H3N2_raw_titer_data.csv”, respectively, and come from Field et al (<a href="https://www.biorxiv.org/content/10.1101/2025.03.04.641289v1" class="uri">https://www.biorxiv.org/content/10.1101/2025.03.04.641289v1</a>).</p>
+</div>
+</div>
+<div id="transparency-assessment" class="section level2 hasAnchor" number="6.2">
+<h2><span class="header-section-number">6.2</span> Transparency assessment<a href="assessing-an-article-for-reproducibility.html#transparency-assessment" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<table>
+<colgroup>
+<col width="9%" />
+<col width="80%" />
+<col width="9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Transparency Criteria</th>
+<th align="center">Definition</th>
+<th align="right">Response Type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Study Purpose</td>
+<td align="center">A concise statement in the introduction of the article, often in the last paragraph, that establishes the reason the research was conducted. Also called the study objective.</td>
+<td align="right">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Data Availability Statement</td>
+<td align="center">A statement, in an individual section offset from the main body of text, that explains how or if one can access a study’s data. The title of the section may vary, but it must explicitly mention data; it is therefore distinct from a supplementary materials section.</td>
+<td align="right">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Data Location</td>
+<td align="center">Where the article’s data can be accessed, either raw or processed.</td>
+<td align="right"><a href="https://github.com/esomsen/quantifying_pandemic_potential_code" class="uri">https://github.com/esomsen/quantifying_pandemic_potential_code</a>.</td>
+</tr>
+<tr class="even">
+<td align="left">Study Location</td>
+<td align="center">Author has stated in the methods section where the study took place or the data’s country/region of origin.</td>
+<td align="right">Not in <strong>Methods</strong> but in <strong>Supporting information</strong> section. Country - USA</td>
+</tr>
+<tr class="odd">
+<td align="left">Author Review</td>
+<td align="center">The professionalism of the contact information that the author has provided in the manuscript.</td>
+<td align="right"><a href="mailto:esomsen@emory.edu" class="email">esomsen@emory.edu</a></td>
+</tr>
+<tr class="even">
+<td align="left">Ethics Statement</td>
+<td align="center">A statement within the manuscript indicating any ethical concerns, including the presence of sensitive data.</td>
+<td align="right">No</td>
+</tr>
+<tr class="odd">
+<td align="left">Funding Statement</td>
+<td align="center">A statement within the manuscript indicating whether or not the authors received funding for their research.</td>
+<td align="right">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Code Availability</td>
+<td align="center">Authors have shared access to the most updated code that they used in their study, including code used for analysis.</td>
+<td align="right">Yes</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="code-assessment" class="section level2 hasAnchor" number="6.3">
+<h2><span class="header-section-number">6.3</span> Code assessment<a href="assessing-an-article-for-reproducibility.html#code-assessment" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><strong>H1N1.titers.R</strong> and <strong>H3N2.titers.R</strong> import and visualize the raw data files <code>H1N1_raw_titer_data.csv</code> and <code>H3N2_raw_titer_data.csv</code></p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+</body>
+
+</html>

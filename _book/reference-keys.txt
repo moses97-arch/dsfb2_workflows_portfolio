@@ -42,3 +42,7 @@ data-inspection-and-cleaning
 offspring-counts-per-chemical-and-concentration
 offspring-counts-normalised-to-the-negative-control
 summarize-the-data-values
+assessing-an-article-for-reproducibility
+about-the-article-quantifying-viral-pandemic-potential-from-experimental-transmission-studies.-plos-computational-biology
+transparency-assessment
+code-assessment

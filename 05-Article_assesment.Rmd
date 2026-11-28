@@ -1,0 +1,31 @@
+# Assessing an article for reproducibility
+
+## About the article: Quantifying viral pandemic potential from experimental transmission studies. PLOS Computational Biology
+
+**Reference**: *Somsen, E. D., Septer, K. M., Field, C. J., Patel, D. R., Lowen, A. C., Sutton, T. C., & Koelle, K. (2025). Quantifying viral pandemic potential from experimental transmission studies. PLOS Computational Biology, 21(12), e1013808. https://doi.org/10.1371/journal.pcbi.1013808.*
+
+**Research Question**: Can an newly developed analytical framework be developed that generates more quantitative risk assesment from experimental transmission studies and can this analytical framework then be used to see which influenza A virus between 2 has a higher pandemic potential
+
+### Abstract
+Pandemics have arisen from transmission from animal resevoirs to human host which has resulted in mass human mortality and extreme societal disruption. Given the impact of pandemics, there is a considerable interest in preventing pathogen emergence, particularly of rapidly spreading respiratory pathogens. One key component in preventing pathogen emergence involves surveillance of reservoir species to identify viruses with pandemic potential. Theses are called experimental transmission studies. Experimental transmission studies have also been widely used to estimate the transmission potential of viral strains. However, reservoir species can harbor a large diversity of viral pathogens, resulting in a substantial pool of possible pre-pandemic strains. Aside from that the read-outs of these experiments are typically low-resolution estimates. 
+
+For this research the aim was to extract more information from transmission experiments by (1) mathematically relating within-host viral titers in index animals to the probability of and timing of transmission to paired contact animals, (2) quanitfying transmissibility/infectiousness that impacts the force of infection, (3) simulating onward transmission from "naturally infected" individuals and estimating basic epidemiological parameters, and (4) extending these analyses across a range of contact rates to estimate the dynamics of an invading strain. This approach was applied to two influenza virus transmission experiments, one using A/California/07/2009 (H1N1) and one using A/Hong Kong/1/1968 (H3N2). The raw data from these experiments are available as "H1N1_raw_titer_data.csv" and "H3N2_raw_titer_data.csv", respectively, and come from Field et al (https://www.biorxiv.org/content/10.1101/2025.03.04.641289v1).
+
+## Transparency assessment 
+
+| Transparency Criteria |	Definition |	Response Type |
+|:---|:-------------------------------:|---:| 
+| Study Purpose |	A concise statement in the introduction of the article, often in the last paragraph, that establishes the reason the research was conducted. Also called the study objective.	| Yes |
+| Data Availability Statement |	A statement, in an individual section offset from the main body of text, that explains how or if one can access a study’s data. The title of the section may vary, but it must explicitly mention data; it is therefore distinct from a supplementary materials section. | Yes |
+| Data Location |	Where the article’s data can be accessed, either raw or processed. | https://github.com/esomsen/quantifying_pandemic_potential_code. |
+| Study Location |	Author has stated in the methods section where the study took place or the data’s country/region of origin. |	Not in **Methods** but in **Supporting information** section. Country - USA |
+| Author Review |	The professionalism of the contact information that the author has provided in the manuscript. | esomsen@emory.edu |
+| Ethics Statement |	A statement within the manuscript indicating any ethical concerns, including the presence of sensitive data. | No |
+| Funding Statement | A statement within the manuscript indicating whether or not the authors received funding for their research. |	Yes |
+| Code Availability |	Authors have shared access to the most updated code that they used in their study, including code used for analysis. |	Yes
+
+## Code assessment
+**H1N1.titers.R** and **H3N2.titers.R** import and visualize the raw data files `H1N1_raw_titer_data.csv` and `H3N2_raw_titer_data.csv`. I have to rate this code a 2. There is no use of comments so hard to follow what is happening in the code. Too much usage of if else if statements which makes the code unclear. Usage of magic numbers and values are hard coded and what those numbers are supposed to represent is unclear and the programmer repeats themselves constantly.
+
+**MLE.R** (runs a maximum likelihood estimation for "s" (the log functional form) for both H1N1 and H3N2), **assessing_pandemic_potential.R** (runs the analyses) and **functional_forms.R** (tests the linear, threshold, and Hill functional forms, and visualizes their relationship to the probability of transmission for given parameterizations) get a 4 out of 5. This code is a lot clearer. The is sufficient usage of comments, the amount of magic numbers used is heavily reduced and less usage of if else statements. This scripts are a lot easier to follow.
+
