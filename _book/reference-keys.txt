@@ -28,3 +28,17 @@ data-management
 organising-rna-seq-data-from-the-daur2-module
 applying-guerrilla-analytics-to-this-portfolio
 replicating-the-data-analysis-of-population-growth-c-elegans-after-exposure-to-different-chemicals
+abstract
+inleiding
+results
+conclusion
+follow-up-research
+replicating-an-analysis-of-c.-elegans-offspring-counts-after-exposure-to-different-chemicals
+introduction
+method
+experimental-design
+data-analysis
+data-inspection-and-cleaning
+offspring-counts-per-chemical-and-concentration
+offspring-counts-normalised-to-the-negative-control
+summarize-the-data-values
