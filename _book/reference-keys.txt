@@ -63,3 +63,6 @@ nursing-hbo
 havo
 languages
 interests
+how-the-folders-would-be-used.
+fig:folder-structure-daur2
+fig:readme-daur2

@@ -2,9 +2,21 @@
 
 ## Organising RNA-seq data from the DAUR2 module
 
-For the formative RNA-seq assignment of the DAUR2 module I was asked to organise the data files according to the Guerrilla Analytics principles. I no longer have access to the DAUR2 files, so I could not carry out this exercise. Instead, I applied the same principles to my own portfolio repository (next section).
+For the formative RNA-seq assignment of the DAUR2 module I organised the project files according to the Guerrilla Analytics principles. I no longer have access to the DAUR2 files, so the folders contain no data or scripts. They are placeholders that show how the project is organised.
 
-For an RNA-seq project I would store each dataset in its own folder in *data-raw/*, with the raw fastq files (not renamed or changed), md5 checksums to check file integrity, and a *README.txt* describing the source, the files and the processing. Files such as bam and count files would be produced by code and stored in a separate folder
+**How the folders would be used.** Each dataset gets its own sub-folder in *raw_data/*, containing the unmodified fastq files, a *md5/* folder with checksums to verify file integrity, and a *README.txt* describing the source and the files. Raw data is read-only and is never renamed or edited. All other files are produced by scripts in *code/*, which are numbered in the order they must be run.
+
+**Workflow.** The fastq files are first checked against their md5 checksums. The scripts then run in numerical order: quality control, alignment of the reads to the reference genome, and counting of reads per gene. Alignment produces bam files in *data/bam/*, and counting produces a count table in *data/counts/*. Because everything in *data/* is produced by code, it can be deleted and regenerated at any time, so raw and derived data are never mixed up. Reusable functions go in *R/*, notes and reports in *doc/*, and figures in *imgs/*.
+
+Figure \@ref(fig:folder-structure-daur2) shows the placeholder folder structure, created with `fs::dir_tree()`. Figure \@ref(fig:readme-daur2) shows the README of the project, which explains the folder structure, the rules for using the folders and the workflow above.
+
+```{r folder-structure-daur2, echo=FALSE, fig.cap="Placeholder folder structure of the DAUR2 RNA-seq project, created with fs::dir_tree()."}
+knitr::include_graphics(here::here("img/dir_tree_daur2.png"))
+```
+
+```{r readme-daur2, echo=FALSE, fig.cap="README.md of the DAUR2 RNA-seq project."}
+knitr::include_graphics(here::here("img/readme_daur2.png"))
+```
 
 ## Applying Guerrilla Analytics to this portfolio
 
@@ -17,10 +29,39 @@ My portfolio repository follows the Guerrilla Analytics framework by Enda Ridge,
 - **README files:** the root README explains the structure and conventions, and each dataset folder has its own README with the metadata.
 
 Some folders are still empty, because the data for my free assignment is added later. Figure 1 shows the folder structure, created with `fs::dir_tree()`, and Figure 2 shows the README file of the repository. 
-```{r folder-structure, echo=FALSE, fig.cap="fig1: Folder structure of my portfolio repository."}
+```{r folder-structure, echo=FALSE, fig.cap="fig3: Folder structure of my portfolio repository."}
 knitr::include_graphics(here::here("img/folder_structure.png"))
 ```
 
-```{r readme, echo=FALSE, fig.cap="README file of my portfolio repository."}
+```{r readme, echo=FALSE, fig.cap="fig4: README file of my portfolio repository."}
 knitr::include_graphics(here::here("img/readme.png"))
+```
+
+Raw data integrity is checked with md5 checksums, as done in [04-reproducible_science](04-reproducible_science.Rmd). The code below functions as an example of creating the checksums for the raw *C. elegans* data and stores them in the *md5/* folder of the dataset.
+
+```{r checksums, eval=FALSE}
+library(tidyverse)
+library(tools)
+
+## Creating md5 checksums of all raw C.elegans data 
+
+# Get directory to c_elegans data and list all files
+data_raw_c_elegans <- here::here("data_raw", "c_elegans_data")
+files_list <- list.files(data_raw_c_elegans, recursive = TRUE)
+
+# Calculate md5 checksum
+md5_raw_data <- tools::md5sum(file.path(data_raw_c_elegans, files_list))
+md5_raw_data %>% enframe() -> md5_sums_all
+
+# Change colnames
+md5_sums_all$name <- files_list
+colnames(md5_sums_all) = c("filename", "value")
+
+# write md5checksum to md5 folder
+md5_sums_all %>% write_csv(here::here(
+  "data_raw",
+  "c_elegans_data",
+  "md5",
+  "C_elegans_raw_data.md5"
+))
 ```

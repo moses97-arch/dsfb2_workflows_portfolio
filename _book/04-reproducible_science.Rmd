@@ -1,0 +1,133 @@
+# Replicating an analysis of *C. elegans* offspring counts after exposure to different chemicals
+
+## Introduction
+The data analysed in this report came from an experiment of the HU lectoraat Innovative Testing in Life Sciences & Chemistry. In this experiment, *C. elegans* was exposed to different concentrations of three chemicals (2,6-diisopropylnaphthalene, decane and naphthalene), and the number of offspring was counted
+
+The aim of this report is to reproduce the analysis of this data set. The main question is: **how does the concentration of each chemical affect the number of offspring of *C. elegans*, compared with untreated worms?** The report describes how the data were checked and cleaned, visualised, and normalised to the negative control.
+
+## Method
+### Experimental design
+
+*C. elegans* was exposed to three chemicals: 2,6-diisopropylnaphthalene, decane and naphthalene. Each chemical was tested at six concentrations in a tenfold dilution series. 2,6-diisopropylnaphthalene and decane ranged from 4.99 to 4.99 × 10^-5^, and naphthalene from 19.5 to 1.95 × 10^-4^. For each concentration there were 15 measurements.
+
+During this experiment three types of controls were included:
+
+- Negative control only consisting of S-medium, the standard culture without any added chemical (concentration 0). Functions as a baseline for comparing all treatments
+- Vehicle control - 0.5% ethanol, the solvent in which the chemicals were mixed. It shows whether the solvent itself affects the number of offspring, so that any effect of a chemical can be separated from an effect of the solvent.
+- Positive control - 1.5% ethanol, which is expected to reduce the number of offspring. It shows that the experiment is able to detect an effect.
+
+### Data analysis
+The analysis was done in R with the packages tidyverse, readxl and here. The data were imported from the Excel file, inspected, cleaned, and visualised with scatter plots. The counts (`RawData`) were then normalised by dividing them by the mean count of the negative control, so that the negative control has a mean of 1 and all other values are fractions of it. Dividing by the baseline makes the values easy to interpret (0.5 means half as many offspring as untreated worms) and comparable between chemicals.
+
+## Results
+### Data inspection and cleaning
+```{r setup, message=FALSE}
+library(tidyverse)
+library(readxl)
+```
+First, the data was imported and the data types of the columns were checked.
+```{r loading_data}
+## Load the c_elegans dataset
+c_elegans_population <- read_excel(here::here(
+  "data_raw",
+  "CE.LIQ.FLOW.062_Tidydata.xlsx"
+), sheet = 1)
+
+## Check if the columns are the right data type
+str(c_elegans_population) # rawData num, compName chr, compConcentration chr
+```
+
+`compConcentration` was imported as a character column instead of a numeric column. Converting it directly gives one missing value, so the cause was checked first.
+```{r convert_column_to_numeric}
+## Convert compConcentration from chr to numeric
+c_elegans_population$compConcentration <- as.numeric(c_elegans_population$compConcentration)
+```
+One value was converted to `NA`. Which value in the dataset was responsible was checked.
+```{r check_na_value}
+## Certain value got converted to NA find row with NA value
+sum(is.na(c_elegans_population$compConcentration)) # Only 1 NA value
+which(is.na(c_elegans_population$compConcentration)) # row 260 if we include the header row in excel file contains NA value
+# In this row a comma is used instead of a dot.
+```
+
+In this case (naphthalene, 0,000195) in row 259 (260 including header) uses a decimal comma instead of a decimal point. 
+
+The dataset was imported again but the comma was replaced by a point and the `compConcentration` column was converted to numeric.
+
+```{r reloading_dataset}
+## Load the dataset excel dataset again but convert the comma to a dot
+c_elegans_population <- read_excel(here::here(
+  "data_raw",
+  "CE.LIQ.FLOW.062_Tidydata.xlsx"
+), sheet = 1)
+
+c_elegans_population <- c_elegans_population %>% mutate(compConcentration = str_replace(compConcentration, ",", "."))
+c_elegans_population$compConcentration <- as.numeric(c_elegans_population$compConcentration)
+sum(is.na(c_elegans_population$compConcentration)) # 0 NA values now
+```
+
+This time converting the compConcentration column doesn't lead to NA values anymore and all the datatypes of the columns are accurate. 
+
+### Offspring counts per chemical and concentration
+A scatter plot was made with the converted `compConcentration` on the x-axis and the `RawData` column on the y-axis showing the count of the C.elegans population after exposure. each datapoint was then differentiated based on the type of chemical used through color and the expirement type through shape. The concentrations cover several orders of magnitude, so a log10 scale is used on the x-axis. The points are jittered horizontally to prevent overlap.
+```{r scatter_plot_1}
+## Make a scatterplot with compConc on x-axis and RawData on y-axis and differentiate points with chemicals
+c_elegans_population %>%
+  ggplot(aes(x = compConcentration, y = RawData)) +
+  geom_jitter(aes(color = compName, shape = expType), width = 0.1) +
+  scale_x_log10() +
+  labs(title = "C.elegans offspring count after exposure to different chemicals",
+       x = "Concentration (log10)", y ="Absolute offspring count",
+       color = "Chemical", shape = "Experiment type") +
+  theme_bw()
+```
+
+### Offspring counts normalised to the negative control
+The data is normalised to the negative control by calculating the mean of the negative control and adjusting all other values to become a fraction of the negative control. This way
+```{r normalizing_data}
+# Calculate value that converts controlNegative rows to a mean of 1. 
+c_elegans_population %>% filter(expType=="controlNegative") %>% summarise(mean_standard=mean(RawData, na.rm = TRUE)) %>%
+  pull(mean_standard)-> scale_value
+
+# Scale all rawdata values by that value to normalize it
+c_elegans_population %>% mutate(rawdata_normalized=RawData / scale_value) -> c_elegans_population_normalized
+```
+
+A new scatterplot was then created based on the normalized data.
+```{r scatter_plot_normalized_data}
+# Create new scatterplot with normalized values
+c_elegans_population_normalized %>%
+  ggplot(aes(x = compConcentration, y = rawdata_normalized)) +
+  geom_jitter(aes(color = compName, shape = expType), width = 0.1, height = 0) +
+  scale_x_log10() + 
+  labs(title = "C. elegans offspring count after exposure to different chemicals",
+       x = "Concentration (log10)", y ="Offspring relative to negative control",
+       color = "Chemical", shape = "Experiment type") +
+  theme_bw()
+```
+
+### Summarize the data values 
+
+Get an average of each relative growth/decrease at each concentration
+```{r summary_normalized_data}
+c_elegans_population_normalized %>% 
+  group_by(compName, compConcentration) %>%
+  summarise(mean_relative = mean(rawdata_normalized), stdev = sd(rawdata_normalized))
+```
+
+The negative control (S-medium, concentration 0, shown at the far left of the plot) has a mean of 1. The positive control (1.5% ethanol) reduced the offspring count to about 0.58 of the negative control, as expected. The vehicle control (0.5% ethanol) was slightly higher than the negative control (about 1.07), which is small compared with the variation between measurements, but should be taken into account.
+
+For 2,6-diisopropylnaphthalene, the offspring count decreased gradually with increasing concentration: from about 1.04 at 4.99 × 10^-5^ to 0.88 at 4.99 × 10^-3^ and 0.69 at 4.99 × 10^-2^. At 4.99 × 10^-1^ and 4.99 the count was about half of the negative control (0.50 and 0.47).
+
+Decane had no clear effect up to 4.99 × 10^-2^ (0.99 to 1.08), followed by a sharp decrease at 4.99 × 10^-1^ (about 0.26) that remained at 4.99 (about 0.24).
+
+For naphthalene, the counts between 1.95 × 10^-4^ and 1.95 × 10^-2^ varied between 0.83 and 1.04 without a clear trend. At 1.95 × 10^-1^ and 1.95 the count was about 0.74. At 19.5 almost no offspring were counted (0.01) which indicates that there were barely any new offspring born. However five of the fifteen counts at this concentration are missing.
+
+## Conclusion
+All three chemicals reduced the number of offspring of *C. elegans* at higher concentrations, but in different ways. 2,6-diisopropylnaphthalene reduced the count gradually, levelling off at about half of the negative control. Decane had no clear effect at low concentrations, but reduced the count sharply to about a quarter at 4.99 × 10^-1^ and above. Naphthalene caused a moderate reduction (to about 0.74) at intermediate concentrations and almost completely stopped offspring production at 19.5.
+
+The controls behaved as expected: the positive control reduced the offspring count to about 0.58, and the vehicle control (about 1.07) was close to the negative control. So it can be concluded that the reductions are most likely caused by the chemicals and not by the solvent. Because only the number of offspring was counted, these results show that reproduction was inhibited, but not whether the adult worms survived. A dose-response analysis is needed to quantify the effects (see follow-up research).
+
+## Follow up research
+For a follow up research a possible dose-response analysis can be performed. Herein the dosis of the chemical is set on the x-axis and the offspring count is set on the y-axis. This way the IC50, the concentration whereby the offspring count is reduced by 50% can be calculated. For this the `drc` package will be needed which functions as a system for analysis of dose-response data. 
+First we will be importing and cleaning the data like we did in this research. We then normalize the data by adjusting each value to the mean of the negative control which is 1. The data is then grouped around each chemical (so 3 dose response analysis plots) and for each group a dose response analysis is performed with log dose concentration of each chemical on the x-axis and from 0 to 1 on relative offspring count on the y-axis. Through this the IC50 can then be calculated for each chemical in each dose response analysis. 
