@@ -30,6 +30,7 @@ First, the data was imported and the data types of the columns were checked.
 ## Load the c_elegans dataset
 c_elegans_population <- read_excel(here::here(
   "data_raw",
+  "c_elegans_data",
   "CE.LIQ.FLOW.062_Tidydata.xlsx"
 ), sheet = 1)
 
@@ -58,6 +59,7 @@ The dataset was imported again but the comma was replaced by a point and the `co
 ## Load the dataset excel dataset again but convert the comma to a dot
 c_elegans_population <- read_excel(here::here(
   "data_raw",
+  "c_elegans_data",
   "CE.LIQ.FLOW.062_Tidydata.xlsx"
 ), sheet = 1)
 
